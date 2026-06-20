@@ -1,0 +1,6 @@
+{
+  "name": "Personal Creative Portfolio",
+  "description": "A high-fidelity modern personal website with interactive animations, home portal, custom experience charts, and dynamic resource lists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
