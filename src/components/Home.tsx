@@ -21,7 +21,7 @@ export default function Home({ onNavigate }: HomeProps) {
         {/* Left Side Content */}
         <motion.div 
           id="home-left-hero-panel"
-          className="lg:col-span-6 flex flex-col items-start space-y-6"
+          className="lg:col-span-5 flex flex-col items-start space-y-6"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -71,7 +71,7 @@ export default function Home({ onNavigate }: HomeProps) {
           {/* Core Social links and email triggers */}
           <div className="flex items-center gap-4 pt-6">
             <a 
-              href="https://github.com/meiziya" 
+              href="https://github.com/Mu-Youyong" 
               target="_blank" 
               referrerPolicy="no-referrer"
               className="flex items-center justify-center w-11 h-11 rounded-full bg-slate-900/60 border border-slate-800/80 hover:border-purple-500/50 text-slate-400 hover:text-white hover:bg-slate-900 transition-all"
@@ -104,14 +104,12 @@ export default function Home({ onNavigate }: HomeProps) {
         {/* Right Side Visual Dot-Matrix Canvas element */}
         <motion.div 
           id="home-right-canvas-panel"
-          className="lg:col-span-6 relative h-[400px] sm:h-[480px] md:h-[550px] w-full mt-6 lg:mt-0"
+          className="lg:col-span-7 relative h-[450px] sm:h-[520px] md:h-[620px] lg:h-[680px] w-full mt-6 lg:mt-0"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, delay: 0.2 }}
         >
-          <div className="w-full h-full rounded-2xl border border-slate-800/50 bg-slate-950/20 backdrop-blur-md overflow-hidden relative shadow-2xl">
-            <InteractiveGrid />
-          </div>
+          <InteractiveGrid />
         </motion.div>
       </div>
 

@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   User, Coffee, Award, Globe, Gamepad2, Briefcase, Mail, MapPin, 
-  CheckCircle2, Flame, RefreshCw, Lock, Sparkles, Trophy, Download, Heart
+  CheckCircle2, Flame, RefreshCw, Lock, Sparkles, Trophy, Download, Heart,
+  Rocket, BarChart2, GraduationCap, Code, TrendingDown, Tv, Store, ChevronUp
 } from 'lucide-react';
 import { MAIN_QUESTS, SIDE_QUESTS, TODAY_LIFE, SKILLS } from '../data';
 
 export default function AboutMe() {
-  const [activeSubTab, setActiveSubTab] = useState<'resume' | 'life' | 'skills' | 'quests'>('resume');
+  const [activeSubTab, setActiveSubTab] = useState<'resume' | 'skills' | 'quests'>('resume');
 
   const subTabs = [
     { id: 'resume', label: '个人简历', icon: User },
-    { id: 'life', label: '今日生活', icon: Coffee },
     { id: 'skills', label: '我的技能', icon: Award },
     { id: 'quests', label: '地球Online进度', icon: Globe },
   ] as const;
@@ -19,22 +19,28 @@ export default function AboutMe() {
   // Work experience timeline (described under "个人简历" / Image 5)
   const workExperience = [
     {
-      role: '高级前端工程师 / 交互架构创意师',
-      company: 'Tech Innovations Inc. (上海创新科技研发部)',
-      period: '2021 - 至今',
-      desc: '负责领导创意前端开发团队构建新一代全栈数字体验及交互分析沙盒。利用 WebGL / Three.js、定制 Shader 开发多款荣获行业创意大奖（Awwwards）的高互动网页。重构系统内部动作链，将复杂动画执行帧率从 45fps 稳固提升至满帧 60fps。',
+      role: '🤖 AI 产品探索者',
+      company: '个人创意项目与数字资产探索',
+      period: '2025.7 - 至今',
+      desc: '借助 AI 的力量，将想法转化为真实产品，构建属于自己的项目宇宙与数字资产，并持续输出记录学习与成长过程。',
     },
     {
-      role: '全栈开发工程师 / 主创动效师',
-      company: 'Digital Solutions Co. (北京数字媒介工作室)',
-      period: '2019 - 2021',
-      desc: '独立运用 React 与 TypeScript 完成包含多屏联动协作的高级生产力应用的前端实现。开发并开源了轻量级流体碰撞物理动画库，被社区多次转载应用。设计并践行前端与设计系统无缝交付自动化工作流。',
+      role: '📡 To C 硬件产品经理',
+      company: '出行终端方向',
+      period: '2024.3 - 至今',
+      desc: '专注 IoT 与智能硬件产品方向，探索硬件、软件与用户场景的结合方式。',
     },
     {
-      role: '网页界面设计师与开发师',
-      company: 'Creative Agency (深圳智绘多媒体空间)',
-      period: '2017 - 2019',
-      desc: '针对品牌客户的高定展示需求，手写深度重定制视差滚动（Parallax Grid）及响应式布局网格。紧密协同交互设计师调试微交互及转场延时。',
+      role: '🚀 To B 硬件产品经理',
+      company: '手持终端方向',
+      period: '2020.7 - 2024.2',
+      desc: '进入科技行业，从产品培训生成长为独立项目的产品经理。积累了产品规划、项目管理与跨团队协作经验。',
+    },
+    {
+      role: '🎓 湖北大学',
+      company: '电子与通信工程专业',
+      period: '2017.9 - 2020.6',
+      desc: '电子与通信工程专业，关注互联网、智能硬件与科技产品的发展趋势，并对产品设计与用户体验产生兴趣。',
     }
   ];
 
@@ -102,23 +108,28 @@ export default function AboutMe() {
                     <div id="resume-photo-card" className="relative group rounded-3xl overflow-hidden aspect-square border border-slate-800 bg-slate-950/40 p-4 shadow-xl">
                       <div className="w-full h-full rounded-2xl overflow-hidden relative border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 flex flex-col items-center justify-center">
                         
-                        {/* Abstract visual avatar */}
-                        <div id="avatar-geometric-glow" className="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-purple-500/20 via-fuchsia-500/20 to-pink-500/20 blur-2xl group-hover:scale-110 transition-transform duration-1000" />
+                        {/* Avatar Image representing stylized creative PM */}
+                        <img 
+                          src="/src/assets/images/头像.jpeg" 
+                          alt="穆有用" 
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 z-0"
+                        />
                         
-                        <div className="w-28 h-28 rounded-full border-4 border-slate-800 bg-slate-900 flex items-center justify-center relative p-1 z-10 shadow-lg shadow-purple-500/5 group-hover:border-purple-500/40 transition-all duration-300">
-                          <div className="w-full h-full rounded-full bg-gradient-to-tr from-purple-500/30 to-pink-500/30 flex items-center justify-center text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-300">
-                            MZY
-                          </div>
-                        </div>
-
-                        <div className="text-center mt-4 space-y-1 z-10">
-                          <h3 className="text-xl font-extrabold text-white">MeiZiYa (梅子呀)</h3>
-                          <p className="text-xs text-purple-400 font-mono tracking-wider">CREATIVE DEVELOPER / INTERACTIVE CRAFTSMAN</p>
+                        {/* Cosmic Dark Gradient Overlay for optimal text readability */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent opacity-90 z-10" />
+                        
+                        {/* User Identity Banner (Glassmorphism overlay card) */}
+                        <div className="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-md border border-slate-800/80 rounded-2xl p-4 flex flex-col items-center text-center z-20 shadow-xl shadow-black/50">
+                          <h3 className="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-pink-200">
+                            穆有用 (Mu Youyong)
+                          </h3>
                         </div>
                         
-                        <div className="absolute bottom-5 left-5 flex items-center gap-2 px-3 py-1 bg-emerald-950/50 border border-emerald-500/40 rounded-full">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          <span className="text-[10px] text-emerald-300 font-mono font-medium tracking-wide">Available for Work</span>
+                        {/* Status Capsule */}
+                        <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 bg-slate-950/80 backdrop-blur-sm border border-emerald-500/30 rounded-full z-20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="text-[10px] text-emerald-300 font-sans font-semibold tracking-wide">探索新机会</span>
                         </div>
                       </div>
                     </div>
@@ -127,23 +138,12 @@ export default function AboutMe() {
                     <div className="rounded-2xl border border-slate-800/80 bg-slate-950/20 p-6 space-y-4 font-sans text-sm">
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <p className="text-slate-500 text-xs">Name</p>
-                          <p className="text-white font-bold font-mono">MeiZiYa</p>
+                          <p className="text-slate-500 text-xs">名字</p>
+                          <p className="text-white font-bold font-mono">穆有用</p>
                         </div>
                         <div>
-                          <p className="text-slate-500 text-xs">Email</p>
+                          <p className="text-slate-500 text-xs">电子邮箱</p>
                           <p className="text-white font-bold font-mono text-[11px] truncate">meiziya0402@gmail.com</p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500 text-xs">Location</p>
-                          <p className="text-white font-semibold flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-purple-400" />
-                            <span>Digital Nomad / China</span>
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500 text-xs">Availability</p>
-                          <p className="text-emerald-400 font-bold">Open to opportunities</p>
                         </div>
                       </div>
 
@@ -155,7 +155,7 @@ export default function AboutMe() {
                           className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-slate-800 hover:border-purple-500/40 hover:bg-purple-950/10 text-slate-300 hover:text-white transition-all text-xs font-semibold"
                         >
                           <Download className="w-3.5 h-3.5 text-pink-400" />
-                          <span>Download Resume (PDF)</span>
+                          <span>下载个人简历 (PDF)</span>
                         </a>
                       </div>
                     </div>
@@ -166,11 +166,18 @@ export default function AboutMe() {
                     
                     {/* Bio Section Card */}
                     <div className="rounded-3xl border border-slate-800/60 bg-slate-950/30 p-6 sm:p-8 space-y-4">
-                      <p className="text-slate-200 text-base leading-relaxed font-light">
-                        我是一名极具热忱的<strong className="text-purple-300 font-semibold">创意开发全栈工程师（Creative Developer）</strong>。喜欢把冰密的数学逻辑和热烈的感性视觉相结合，擅长使用 Canvas 粒子算法、音频频率分析和多碰撞体公式开发令人舒适的交互艺术。
+                      <p className="text-slate-100 text-base leading-relaxed font-semibold flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-pink-400 animate-pulse" />
+                        <span>欢迎来到我的<span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 font-extrabold">地球 Online</span>。</span>
                       </p>
-                      <p className="text-slate-300 text-sm leading-relaxed font-light">
-                        在我的技术追求里，写好一段逻辑干净、性能极致的代码只是基础。真正的匠心，在于精准地在浏览器里通过合理的负空间（Margin Padding）、优雅的字体排版和顺滑无感知的物理缓动，创造出能够触动人心的视觉情绪（Vibe）。
+                      <p className="text-slate-350 text-[14px] leading-relaxed font-light">
+                        我不是什么技术大神，也不是连续创业者，就是一个喜欢把想法变成现实的人。
+                      </p>
+                      <p className="text-slate-350 text-[14px] leading-relaxed font-light font-sans">
+                        白天做产品，晚上折腾 <strong className="text-pink-400 font-semibold">AI</strong>。想到什么就去试，觉得有意思就做出来，踩坑了也顺手记下来。
+                      </p>
+                      <p className="text-slate-350 text-[14px] leading-relaxed font-light font-sans">
+                        这里放着我的作品、视频、工具，还有一路走来的各种尝试。如果你也正在学习 <strong className="text-purple-300 font-semibold">AI</strong>，或者也想做点自己的东西，希望这里能给你一点灵感。
                       </p>
                     </div>
 
@@ -178,7 +185,7 @@ export default function AboutMe() {
                     <div className="space-y-6">
                       <div className="flex items-center gap-2.5 px-1">
                         <Briefcase className="w-5 h-5 text-purple-400" />
-                        <h3 className="text-lg font-bold text-slate-100 uppercase tracking-widest font-mono">Work Experience</h3>
+                        <h3 className="text-lg font-bold text-slate-100 uppercase tracking-widest font-sans">个人经历</h3>
                       </div>
 
                       <div id="resume-timeline-main-lane" className="relative pl-6 border-l-2 border-slate-800/80 space-y-8 py-2">
@@ -215,72 +222,14 @@ export default function AboutMe() {
               </div>
             )}
 
-            {/* 2. Today's Life Log Sub-tab */}
-            {activeSubTab === 'life' && (
-              <div id="subtab-lifelog-panel" className="max-w-3xl mx-auto space-y-6">
-                <div className="rounded-2xl border border-slate-800/50 bg-slate-950/20 p-5 text-center mb-8">
-                  <p className="text-xs text-slate-400 font-mono">📅 LAST UPDATED: {new Date().toLocaleDateString()} / 2026</p>
-                  <p className="text-sm text-slate-200 font-light mt-1">这里是我近期的生活流水志，展示我在代码之外的步履呼吸与情绪常温。</p>
-                </div>
 
-                <div className="relative pl-6 sm:pl-8 border-l border-slate-800/80 space-y-8 py-2">
-                  {TODAY_LIFE.map((item) => {
-                    const iconMap = {
-                      sport: { label: '运动', icon: Flame, color: 'text-amber-400 border-amber-900/30 bg-amber-950/20' },
-                      food: { label: '饮食', icon: Heart, color: 'text-rose-400 border-rose-900/30 bg-rose-950/20' },
-                      code: { label: '心心流', icon: Sparkles, color: 'text-purple-400 border-purple-900/30 bg-purple-950/20' },
-                      reading: { label: '阅读', icon: BookOpenComponent, color: 'text-emerald-400 border-emerald-900/30 bg-emerald-950/20' },
-                      chill: { label: '放松', icon: Coffee, color: 'text-sky-400 border-sky-900/30 bg-sky-950/20' },
-                    };
-
-                    const cfg = iconMap[item.category] || iconMap.chill;
-                    const ItemIcon = cfg.icon;
-
-                    return (
-                      <div key={item.id} className="relative group">
-                        
-                        {/* Timeline category indicator */}
-                        <div className={`absolute -left-[43px] sm:-left-[51px] top-1.5 w-8 h-8 rounded-full border border-slate-800 bg-slate-950 flex items-center justify-center p-1.5 transition-all text-purple-400 group-hover:scale-105 group-hover:border-purple-500`}>
-                          <ItemIcon className="w-4 h-4" />
-                        </div>
-
-                        {/* Vlog item block */}
-                        <div className="rounded-2xl border border-slate-800/80 bg-slate-950/30 p-5 sm:p-6 space-y-3 shadow-md hover:border-slate-800 transition-all duration-300">
-                          <div className="flex flex-wrap items-center justify-between gap-2.5">
-                            <span className="text-xs font-mono font-bold text-pink-400 bg-pink-950/40 px-2 py-0.5 rounded-full">
-                              {item.time}
-                            </span>
-                            <div className="flex items-center gap-2">
-                              <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border ${cfg.color}`}>
-                                {cfg.label}
-                              </span>
-                              <span className="text-xs bg-slate-900 text-slate-300 px-2 py-0.5 rounded-full border border-slate-800/60 font-mono">
-                                {item.mood}
-                              </span>
-                            </div>
-                          </div>
-
-                          <h4 className="text-base font-extrabold text-white group-hover:text-purple-300 transition-colors">
-                            {item.title}
-                          </h4>
-                          <p className="text-sm text-slate-300 font-light leading-relaxed">
-                            {item.content}
-                          </p>
-                        </div>
-
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
 
             {/* 3. My Skills Progress Bar Grid Sub-tab (Image 3 representation) */}
             {activeSubTab === 'skills' && (
               <div id="subtab-skills-panel" className="space-y-10">
                 <div className="rounded-2xl border border-slate-800/50 bg-slate-950/20 p-5 text-center max-w-2xl mx-auto">
                   <p className="text-sm text-slate-200 font-light">
-                    我坚信，技术深度与广度应当有机交融。以下是我核心技能的等级自评和常用应用广度：
+                    以下数值仅供参考，实际战斗力会受到咖啡、睡眠和 AI 在线状态影响。
                   </p>
                 </div>
 
@@ -301,7 +250,7 @@ export default function AboutMe() {
                             {skill.category}
                           </span>
                           <span className="text-xs sm:text-sm font-semibold font-mono text-pink-400">
-                            {skill.level}%
+                            {skill.displayLevel || `${skill.level}%`}
                           </span>
                         </div>
                       </div>
@@ -323,206 +272,282 @@ export default function AboutMe() {
 
             {/* 4. Earth Online Quest Dashboard Sub-tab */}
             {activeSubTab === 'quests' && (
-              <div id="subtab-earthquests-panel" className="space-y-8">
-                <div className="rounded-2xl border border-slate-800/50 bg-slate-950/20 p-5 text-center max-w-2xl mx-auto">
-                  <div className="flex items-center justify-center gap-1.5 text-pink-400 mb-1.5">
-                    <Gamepad2 className="w-5 h-5 animate-pulse" />
-                    <span className="text-xs font-mono uppercase tracking-widest font-bold">Gamified Progress Deck</span>
+              <div id="subtab-earthquests-panel" className="space-y-12">
+                
+                {/* Highly Stylized Comic-Style Header (from the screenshot) */}
+                <div className="text-center space-y-4">
+                  <div className="inline-flex flex-wrap items-center justify-center gap-2">
+                    <h2 className="text-[20px] font-extrabold text-white tracking-tight font-sans">
+                      主线用来扎根，支线用来生长。
+                    </h2>
+                    <div className="inline-block bg-pink-500 text-slate-950 px-4 py-1.5 font-bold text-lg sm:text-lg border-2 border-black -skew-x-6 rotate-1 shadow-[3px_3px_0px_#000] rounded">
+                      开放游戏进度
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-100">地球Online (Earth Online) 活跃任务日志</h3>
-                  <p className="text-xs text-slate-400 font-light mt-0.5">
-                    将生活与技术研习趣味化为「主线任务」与「支线任务」，以此驱动自我成长与挑战边界。
-                  </p>
                 </div>
 
-                {/* Left hand side (主线任务) meets Right hand side (支线任务) Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                {/* Main grid paper container with dotted retro blueprint feel */}
+                <div 
+                  className="rounded-3xl border-2 border-slate-850 bg-slate-950/20 p-6 sm:p-10 relative overflow-hidden"
+                  style={{
+                    backgroundImage: 'radial-gradient(ellipse at top, rgba(244,244,245,0.03), transparent), radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)',
+                    backgroundSize: '100% 100%, 20px 20px'
+                  }}
+                >
                   
-                  {/* Left Column: 主线任务 */}
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between px-2 pt-1 border-b border-purple-500/20 pb-3">
-                      <div className="flex items-center gap-2">
-                        <Trophy className="w-5 h-5 text-amber-400" />
-                        <h4 className="font-extrabold text-base tracking-wide text-slate-100">主线任务 (Main Quests)</h4>
+                  {/* Column headers (Desktop) */}
+                  <div className="hidden lg:grid grid-cols-[1fr_80px_1fr] gap-0 items-center justify-center mb-8 pb-4 border-b border-slate-900">
+                    <div className="flex justify-end pr-10">
+                      <div className="border-2 border-black px-4 py-1 font-bold uppercase tracking-widest text-white bg-slate-900 shadow-[3px_3px_0px_#3b82f6] -skew-x-6 text-[20px] rounded">
+                        主线任务
                       </div>
-                      <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">CORE PROGRESSION</span>
                     </div>
-
-                    <div className="space-y-4">
-                      {MAIN_QUESTS.map((quest) => (
-                        <div 
-                          key={quest.id}
-                          className={`rounded-2xl border p-5 shadow-lg space-y-4 transition-all duration-300 relative group overflow-hidden ${
-                            quest.status === 'completed' 
-                              ? 'border-emerald-500/20 bg-emerald-950/5' 
-                              : quest.status === 'in-progress'
-                              ? 'border-purple-500/25 bg-slate-950/30 hover:border-purple-500/40'
-                              : 'border-slate-900 bg-slate-950/60 opacity-60'
-                          }`}
-                        >
-                          {/* Quest Header */}
-                          <div className="flex gap-3 justify-between items-start">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className={`text-xs font-mono font-black border rounded px-1.5 py-0.5 tracking-wider ${
-                                  quest.difficulty === 'S' 
-                                    ? 'text-red-400 border-red-900/40 bg-red-950/10' 
-                                    : 'text-amber-400 border-amber-900/40 bg-amber-950/10'
-                                }`}>
-                                  RANK {quest.difficulty}
-                                </span>
-                                <h5 className="font-extrabold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors">
-                                  {quest.title}
-                                </h5>
-                              </div>
-                              <p className="text-xs text-slate-300 font-light leading-relaxed pr-10">
-                                {quest.description}
-                              </p>
-                            </div>
-
-                            {/* Status tag */}
-                            <div className="shrink-0 flex items-center justify-center">
-                              {quest.status === 'completed' ? (
-                                <div className="flex items-center gap-1 bg-emerald-950 border border-emerald-500/55 px-2 py-0.5 rounded-full text-emerald-300 font-mono text-[9px] uppercase font-bold tracking-wider">
-                                  <CheckCircle2 className="w-3 h-3" />
-                                  <span>DONE</span>
-                                </div>
-                              ) : quest.status === 'in-progress' ? (
-                                <div className="flex items-center gap-1 bg-purple-950 border border-purple-500/40 px-2 py-0.5 rounded-full text-purple-300 font-mono text-[9px] uppercase font-bold tracking-wider animate-pulse">
-                                  <RefreshCw className="w-2.5 h-2.5 animate-spin duration-3000" />
-                                  <span>FLOWING</span>
-                                </div>
-                              ) : (
-                                <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full text-slate-500 font-mono text-[9px] uppercase font-bold tracking-wider">
-                                  <Lock className="w-2.5 h-2.5" />
-                                  <span>LOCKED</span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Reward display */}
-                          <div className="pt-3 border-t border-slate-900 text-xs">
-                            <span className="text-pink-400 font-mono text-[10px] uppercase font-bold block tracking-widest mb-1">QUEST REWARD (完成通关奖励)：</span>
-                            <span className="text-slate-400 font-light pr-2 font-sans leading-relaxed block">{quest.rewards}</span>
-                          </div>
-
-                          {/* Quest Progress bar */}
-                          {quest.percentage !== undefined && (
-                            <div className="space-y-1.5 pt-1">
-                              <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
-                                <span>COMPLETION RATE (当前执行度)</span>
-                                <span className={quest.status === 'completed' ? 'text-emerald-400' : 'text-purple-400'}>{quest.percentage}%</span>
-                              </div>
-                              <div className="w-full h-1.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden relative">
-                                <motion.div 
-                                  className={`h-full rounded-full ${quest.status === 'completed' ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.3)]' : 'bg-purple-500 shadow-[0_0_6px_rgba(168,85,247,0.35)]'}`}
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${quest.percentage}%` }}
-                                  transition={{ duration: 1.0 }}
-                                />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                    <div className="flex justify-center items-center">
+                      <div className="w-8 h-8 rounded border-2 border-slate-700 bg-slate-950 text-slate-400 flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(255,255,255,0.05)]">
+                        <ChevronUp className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <div className="flex justify-start pl-10">
+                      <div className="border-2 border-black px-4 py-1 font-bold uppercase tracking-widest text-white bg-slate-900 shadow-[3px_3px_0px_#ec4899] -skew-x-6 text-[20px] rounded">
+                        支线任务
+                      </div>
                     </div>
                   </div>
 
-                  {/* Right Column: 支线任务 */}
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between px-2 pt-1 border-b border-pink-500/20 pb-3">
-                      <div className="flex items-center gap-2">
-                        <Gamepad2 className="w-5 h-5 text-pink-400" />
-                        <h4 className="font-extrabold text-base tracking-wide text-slate-100">支线任务 (Side Quests)</h4>
-                      </div>
-                      <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">OPTIONAL DRILLS</span>
-                    </div>
+                  {/* Interleaved Timeline Items */}
+                  <div className="space-y-4 lg:space-y-0 relative">
+                    {(() => {
+                      const combinedQuests = [
+                        ...MAIN_QUESTS.map(q => ({ ...q, type: 'main' as const })),
+                        ...SIDE_QUESTS.map(q => ({ ...q, type: 'side' as const }))
+                      ].sort((a, b) => {
+                        const aDate = a.date || '';
+                        const bDate = b.date || '';
+                        return bDate.localeCompare(aDate);
+                      });
 
-                    <div className="space-y-4">
-                      {SIDE_QUESTS.map((quest) => (
-                        <div 
-                          key={quest.id}
-                          className={`rounded-2xl border p-5 shadow-lg space-y-4 transition-all duration-300 relative group overflow-hidden ${
-                            quest.status === 'completed' 
-                              ? 'border-emerald-500/20 bg-emerald-950/5' 
-                              : quest.status === 'in-progress'
-                              ? 'border-pink-500/25 bg-slate-950/30 hover:border-pink-500/40'
-                              : 'border-slate-900 bg-slate-950/60 opacity-60'
-                          }`}
-                        >
-                          {/* Quest Header */}
-                          <div className="flex gap-3 justify-between items-start">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className={`text-[10px] font-mono font-bold border rounded px-1.5 py-0.5 tracking-wider ${
-                                  quest.difficulty === 'S' 
-                                    ? 'text-red-400 border-red-900/40 bg-red-950/10' 
-                                    : quest.difficulty === 'A'
-                                    ? 'text-amber-400 border-amber-900/40 bg-amber-950/10'
-                                    : 'text-sky-400 border-sky-900/40 bg-sky-950/10'
-                                }`}>
-                                  RANK {quest.difficulty}
-                                </span>
-                                <h5 className="font-extrabold text-sm sm:text-base text-white group-hover:text-pink-300 transition-colors">
-                                  {quest.title}
-                                </h5>
+                      const getQuestIcon = (iconName?: string) => {
+                        switch (iconName) {
+                          case 'rocket': return Rocket;
+                          case 'barchart': return BarChart2;
+                          case 'graduation': return GraduationCap;
+                          case 'code': return Code;
+                          case 'chart-down': return TrendingDown;
+                          case 'tv': return Tv;
+                          case 'shop': return Store;
+                          case 'briefcase': return Briefcase;
+                          case 'sparkles': return Sparkles;
+                          case 'flame': return Flame;
+                          default: return Globe;
+                        }
+                      };
+
+                      const getQuestTheme = (questId: string, isMain: boolean) => {
+                        if (isMain) {
+                          if (questId === 'm1') {
+                            return {
+                              border: 'border-blue-500/50 hover:border-blue-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(59,130,246,0.8)]',
+                              iconBg: 'bg-blue-600',
+                              dotColor: 'bg-blue-400',
+                              iconColor: 'text-white'
+                            };
+                          } else if (questId === 'm2') {
+                            return {
+                              border: 'border-pink-500/50 hover:border-pink-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(236,72,153,0.8)]',
+                              iconBg: 'bg-pink-500',
+                              dotColor: 'bg-pink-400',
+                              iconColor: 'text-white'
+                            };
+                          } else {
+                            return {
+                              border: 'border-emerald-500/50 hover:border-emerald-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(16,185,129,0.8)]',
+                              iconBg: 'bg-emerald-550',
+                              dotColor: 'bg-emerald-400',
+                              iconColor: 'text-white'
+                            };
+                          }
+                        } else {
+                          // Side quests s1 through s7
+                          if (questId === 's1' || questId === 's5') {
+                            return {
+                              border: 'border-pink-500/50 hover:border-pink-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(236,72,153,0.8)]',
+                              iconBg: 'bg-pink-550',
+                              dotColor: 'bg-pink-400',
+                              iconColor: 'text-white'
+                            };
+                          } else if (questId === 's2' || questId === 's6') {
+                            return {
+                              border: 'border-purple-500/50 hover:border-purple-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(168,85,247,0.8)]',
+                              iconBg: 'bg-purple-600',
+                              dotColor: 'bg-purple-400',
+                              iconColor: 'text-white'
+                            };
+                          } else if (questId === 's3' || questId === 's7') {
+                            return {
+                              border: 'border-yellow-550/50 hover:border-yellow-450',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(234,179,8,0.8)]',
+                              iconBg: 'bg-yellow-500',
+                              dotColor: 'bg-yellow-400',
+                              iconColor: 'text-slate-950'
+                            };
+                          } else {
+                            return {
+                              border: 'border-blue-500/50 hover:border-blue-400',
+                              bg: 'bg-slate-950/80',
+                              shadow: 'shadow-[4px_4px_0px_rgba(59,130,246,0.8)]',
+                              iconBg: 'bg-blue-600',
+                              dotColor: 'bg-blue-400',
+                              iconColor: 'text-white'
+                            };
+                          }
+                        }
+                      };
+
+                      return combinedQuests.map((quest) => {
+                        const Icon = getQuestIcon(quest.icon);
+                        const theme = getQuestTheme(quest.id, quest.type === 'main');
+                        const isMain = quest.type === 'main';
+
+                        return (
+                          <div key={quest.id} className="relative group">
+                            
+                            {/* Desktop Timeline Row (Symmetrical) */}
+                            <div className="hidden lg:grid grid-cols-[1fr_80px_1fr] gap-0 items-center relative py-5">
+                              
+                              {/* Left column (Main quests align center) */}
+                              <div className="flex justify-end pr-8 relative">
+                                {isMain ? (
+                                  <motion.div 
+                                    initial={{ opacity: 0, x: -15 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    className={`p-5 rounded-xl border-2 ${theme.border} ${theme.bg} ${theme.shadow} transition-all duration-300 w-full max-w-[420px] relative hover:scale-[1.02] cursor-default`}
+                                  >
+                                    {/* Symmetrical horizontal dash timeline connector */}
+                                    <div className="absolute right-0 top-1/2 -mr-8 w-8 border-t-2 border-dashed border-slate-800 -translate-y-1/2 group-hover:border-slate-650 transition-colors" />
+
+                                    <div className="flex gap-4 items-center">
+                                      {/* Left side: Icon inside rounded block with subtle black outline */}
+                                      <div className={`w-11 h-11 rounded-lg ${theme.iconBg} border border-slate-950/30 flex items-center justify-center shrink-0 shadow-md`}>
+                                        <Icon className={`w-5.5 h-5.5 ${theme.iconColor}`} />
+                                      </div>
+                                      
+                                      {/* Right side: Badge, date and text details */}
+                                      <div className="flex-1 space-y-1 text-left">
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="bg-blue-600 border border-black text-[9px] font-black tracking-wide text-white px-1.5 py-0.5 rounded shadow-[1px_1px_0px_hsla(0,0%,0%,0.9)]">主线</span>
+                                          <span className="font-mono text-xs font-black text-slate-400">{quest.date}</span>
+                                        </div>
+                                        <h4 className="text-white font-extrabold text-[15px] sm:text-base leading-snug tracking-wide">{quest.title}</h4>
+                                        {quest.description && (
+                                          <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">{quest.description}</p>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </motion.div>
+                                ) : (
+                                  <div className="w-full max-w-[420px]" />
+                                )}
                               </div>
-                              <p className="text-xs text-slate-300 font-light leading-relaxed pr-10">
-                                {quest.description}
-                              </p>
+
+                              {/* Center timeline connector & circle dot */}
+                              <div className="flex justify-center items-center h-full relative">
+                                <div className="absolute top-0 bottom-0 w-0.5 border-l-2 border-dashed border-slate-850" />
+                                <div className="w-6 h-6 rounded-full bg-slate-950 border-4 border-slate-850 flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-125 group-hover:border-slate-600 shadow-md">
+                                  <div className={`w-1.5 h-1.5 rounded-full ${theme.dotColor} animate-pulse`} />
+                                </div>
+                              </div>
+
+                              {/* Right column (Side quests align center) */}
+                              <div className="flex justify-start pl-8 relative">
+                                {!isMain ? (
+                                  <motion.div 
+                                    initial={{ opacity: 0, x: 15 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    className={`p-5 rounded-xl border-2 ${theme.border} ${theme.bg} ${theme.shadow} transition-all duration-300 w-full max-w-[420px] relative hover:scale-[1.02] cursor-default`}
+                                  >
+                                    {/* Symmetrical horizontal dash timeline connector */}
+                                    <div className="absolute left-0 top-1/2 -ml-8 w-8 border-t-2 border-dashed border-slate-880 -translate-y-1/2 group-hover:border-slate-650 transition-colors" />
+
+                                    <div className="flex gap-4 items-center justify-between">
+                                      {/* Left part: badges and title */}
+                                      <div className="flex-1 space-y-1 text-left">
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="font-mono text-xs font-black text-slate-400">{quest.date}</span>
+                                          <span className="bg-pink-600 border border-black text-[9px] font-black tracking-wide text-white px-1.5 py-0.5 rounded shadow-[1px_1px_0px_hsla(0,0%,0%,0.9)]">支线</span>
+                                        </div>
+                                        <h4 className="text-white font-extrabold text-[15px] sm:text-base leading-snug tracking-wide">{quest.title}</h4>
+                                        {quest.description && (
+                                          <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">{quest.description}</p>
+                                        )}
+                                      </div>
+
+                                      {/* Right part: Icon inside rounded block */}
+                                      <div className={`w-11 h-11 rounded-lg ${theme.iconBg} border border-slate-950/30 flex items-center justify-center shrink-0 shadow-md`}>
+                                        <Icon className={`w-5.5 h-5.5 ${theme.iconColor}`} />
+                                      </div>
+                                    </div>
+                                  </motion.div>
+                                ) : (
+                                  <div className="w-full max-w-[420px]" />
+                                )}
+                              </div>
+
                             </div>
 
-                            {/* Status tag */}
-                            <div className="shrink-0 flex items-center justify-center">
-                              {quest.status === 'completed' ? (
-                                <div className="flex items-center gap-1 bg-emerald-950 border border-emerald-500/55 px-2 py-0.5 rounded-full text-emerald-300 font-mono text-[9px] uppercase font-bold tracking-wider">
-                                  <CheckCircle2 className="w-3 h-3" />
-                                  <span>DONE</span>
+                            {/* Responsive Mobile Timeline Row (Stacked) */}
+                            <div className="lg:hidden flex relative pl-8 pb-6">
+                              <div className="absolute left-3.5 top-0 bottom-0 w-0.5 border-l-2 border-dashed border-slate-850" />
+                              <div className="absolute left-[8px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-slate-850 flex items-center justify-center z-10">
+                                <span className={`w-1.5 h-1.5 rounded-full ${theme.dotColor}`} />
+                              </div>
+
+                              <motion.div 
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                className={`p-4 rounded-xl border-2 ${theme.border} ${theme.bg} ${theme.shadow} transition-all duration-300 w-full relative`}
+                              >
+                                <div className="flex gap-3 items-start">
+                                  <div className={`w-10 h-10 rounded-lg ${theme.iconBg} flex items-center justify-center shrink-0 shadow-md`}>
+                                    <Icon className={`w-5 h-5 ${theme.iconColor}`} />
+                                  </div>
+                                  <div className="flex-1 space-y-1 text-left">
+                                    <div className="flex items-center gap-1.5">
+                                      <span className={`border border-black text-[9px] font-black tracking-wide text-white px-1.5 py-0.5 rounded shadow-[1px_1px_0px_#000] ${isMain ? 'bg-blue-600' : 'bg-pink-600'}`}>
+                                        {isMain ? '主线' : '支线'}
+                                      </span>
+                                      <span className="font-mono text-xs font-black text-slate-400">{quest.date}</span>
+                                    </div>
+                                    <h4 className="text-white font-extrabold text-[14px] leading-snug tracking-wide">{quest.title}</h4>
+                                    {quest.description && (
+                                      <p className="text-xs text-slate-400 font-light mt-1 leading-relaxed">{quest.description}</p>
+                                    )}
+                                  </div>
                                 </div>
-                              ) : quest.status === 'in-progress' ? (
-                                <div className="flex items-center gap-1 bg-pink-950 border border-pink-500/40 px-2 py-0.5 rounded-full text-pink-300 font-mono text-[9px] uppercase font-bold tracking-wider animate-pulse">
-                                  <RefreshCw className="w-2.5 h-2.5 animate-spin duration-3000" />
-                                  <span>DRILLING</span>
-                                </div>
-                              ) : (
-                                <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full text-slate-500 font-mono text-[9px] uppercase font-bold tracking-wider">
-                                  <Lock className="w-2.5 h-2.5" />
-                                  <span>LOCKED</span>
-                                </div>
-                              )}
+                              </motion.div>
                             </div>
+
                           </div>
-
-                          {/* Reward display */}
-                          <div className="pt-3 border-t border-slate-900 text-xs">
-                            <span className="text-purple-400 font-mono text-[10px] uppercase font-bold block tracking-widest mb-1">REWARD (支线通关奖励)：</span>
-                            <span className="text-slate-400 font-light pr-2 font-sans leading-relaxed block">{quest.rewards}</span>
-                          </div>
-
-                          {/* Quest Progress bar */}
-                          {quest.percentage !== undefined && (
-                            <div className="space-y-1.5 pt-1">
-                              <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
-                                <span>COMPLETION RATE (当前执行度)</span>
-                                <span className={quest.status === 'completed' ? 'text-emerald-400' : 'text-pink-400'}>{quest.percentage}%</span>
-                              </div>
-                              <div className="w-full h-1.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden relative">
-                                <motion.div 
-                                  className={`h-full rounded-full ${quest.status === 'completed' ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.3)]' : 'bg-pink-500 shadow-[0_0_6px_rgba(236,72,153,0.35)]'}`}
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${quest.percentage}%` }}
-                                  transition={{ duration: 1.0 }}
-                                />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
+                        );
+                      });
+                    })()}
                   </div>
 
                 </div>
+
               </div>
             )}
 

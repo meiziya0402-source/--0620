@@ -57,8 +57,18 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between lg:justify-between bg-slate-950/70 md:bg-slate-950/45 backdrop-blur-lg border border-slate-900/60 md:border-slate-800/60 md:rounded-3xl py-3 px-4 sm:px-6 shadow-xl relative">
             
-            {/* Left Balance Spacer on Desktop */}
-            <div className="hidden lg:block w-12" />
+            {/* Left Brand Logo (Mobile/Desktop) */}
+            <div 
+              className="flex items-center gap-2 cursor-pointer select-none pointer-events-auto" 
+              onClick={() => setActiveTab('home')}
+            >
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                <Compass className="w-4.5 h-4.5 text-white animate-cyber-pulse" />
+              </div>
+              <span className="text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-pink-200 font-sans tracking-wide">
+                地球 Online
+              </span>
+            </div>
 
             {/* Desktop Navigation Links (Centered) */}
             <nav id="desktop-nav-links-deck" className="hidden lg:flex items-center gap-1.5 p-[2px] rounded-2xl bg-black/35 border border-slate-900/40">
@@ -86,7 +96,7 @@ export default function App() {
             </nav>
 
             {/* Right Contact Button on Desktop */}
-            <div className="hidden lg:flex items-center justify-end w-12">
+            <div className="hidden lg:flex items-center justify-end">
               <button
                 id="btn-nav-contact-icon"
                 onClick={() => setActiveTab('contact')}
@@ -102,7 +112,7 @@ export default function App() {
             </div>
 
             {/* Mobile Controls on the right */}
-            <div className="lg:hidden flex items-center gap-2 ml-auto">
+            <div className="lg:hidden flex items-center gap-2">
               <button
                 id="btn-mobile-contact"
                 onClick={() => setActiveTab('contact')}
@@ -185,7 +195,7 @@ export default function App() {
       {/* Humble aesthetic footer */}
       <footer id="applet-slim-footer" className="w-full border-t border-slate-900 py-6 text-center text-[10px] text-slate-600 font-mono tracking-wider z-20">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <span>DESIGNED BY MEIZIYA © 2026 / GEEK STACK SPEC</span>
+          <span>DESIGNED BY MU-YOUYONG © 2026 / GEEK STACK SPEC</span>
           <div className="flex gap-4 items-center pl-1 sm:pl-0">
             <span className="hover:text-pink-400 transition-colors uppercase cursor-help" onClick={() => alert("地球Online版本已平滑升级到 v2.6.4 (心流编译版)")}>Earth Online v2.6.4</span>
             <span>•</span>

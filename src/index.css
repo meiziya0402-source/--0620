@@ -59,3 +59,47 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
+
+/* Custom Cyber/Sci-Fi HUD Animations */
+@keyframes cyber-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.animate-cyber-scan {
+  animation: cyber-scan 4s linear infinite;
+}
+
+@keyframes cyber-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.98); }
+  50% { opacity: 0.65; transform: scale(1.04); }
+}
+
+.animate-cyber-pulse {
+  animation: cyber-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes holographic-flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 0.99;
+    filter: hue-rotate(0deg);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
+    filter: hue-rotate(45deg) saturate(1.2);
+  }
+}
+
+.animate-holographic-flicker {
+  animation: holographic-flicker 6s linear infinite;
+}
+
+@keyframes border-glow-flow {
+  0%, 100% { border-color: rgba(168, 85, 247, 0.4); }
+  50% { border-color: rgba(236, 72, 153, 0.6); }
+}
+
+.animate-border-glow-flow {
+  animation: border-glow-flow 3s ease-in-out infinite;
+}
+

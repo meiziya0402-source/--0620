@@ -62,9 +62,9 @@ export default function ContactMe() {
         <div className="lg:col-span-5 space-y-6">
           <div className="rounded-3xl border border-slate-800/80 bg-slate-950/40 p-6 sm:p-8 space-y-6 shadow-xl">
             <h3 className="text-lg font-bold text-white tracking-wide border-b border-slate-900 pb-4">
-              Contact Information
+              联系方式 / Contact Info
             </h3>
-
+ 
             {/* Custom styled list fields */}
             <div id="contact-direct-links-list" className="space-y-4">
               
@@ -77,11 +77,11 @@ export default function ContactMe() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-1 overflow-hidden">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono block">邮箱地址 Email</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono block">官方邮箱 Email</span>
                   <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">meiziya0402@gmail.com</span>
                 </div>
               </a>
-
+ 
               {/* 2. Douyin Link row */}
               <a 
                 href="https://www.douyin.com/" 
@@ -97,10 +97,10 @@ export default function ContactMe() {
                     <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono">抖音主页 Douyin</span>
                     <ArrowUpRight className="w-3 h-3 text-slate-600 group-hover:text-pink-400" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">@MeiZiYa Creative Tech</span>
+                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">@穆有用</span>
                 </div>
               </a>
-
+ 
               {/* 3. Xiaohongshu Link row */}
               <a 
                 href="https://www.xiaohongshu.com/" 
@@ -116,13 +116,13 @@ export default function ContactMe() {
                     <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono">小红书主页 RedBook</span>
                     <ArrowUpRight className="w-3 h-3 text-slate-600 group-hover:text-rose-400" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">@梅子呀的创意灵感箱</span>
+                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">@打个响指吧</span>
                 </div>
               </a>
-
+ 
               {/* 4. GitHub Link row */}
               <a 
-                href="https://github.com/meiziya" 
+                href="https://github.com/Mu-Youyong" 
                 target="_blank" 
                 referrerPolicy="no-referrer"
                 className="group flex gap-4 p-4 rounded-2xl border border-slate-800 bg-slate-950/30 hover:border-indigo-500/30 hover:bg-indigo-950/5 transition-all duration-300"
@@ -132,15 +132,15 @@ export default function ContactMe() {
                 </div>
                 <div className="space-y-1 overflow-hidden">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono">GitHub Profile</span>
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono">GitHub 个人主页</span>
                     <ArrowUpRight className="w-3 h-3 text-slate-600 group-hover:text-indigo-400" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">github.com/meiziya</span>
+                  <span className="text-sm font-semibold text-slate-200 group-hover:text-white truncate block">github.com/Mu-Youyong</span>
                 </div>
               </a>
-
+ 
             </div>
-
+ 
             {/* Availability status panel */}
             <div className="pt-6 border-t border-slate-900 flex items-center gap-3.5 px-1 bg-gradient-to-r from-emerald-950/10 to-transparent p-3 rounded-xl border border-emerald-950/15">
               <span className="relative flex h-3.5 w-3.5 shrink-0">
@@ -148,27 +148,27 @@ export default function ContactMe() {
                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
               </span>
               <div className="space-y-0.5">
-                <span className="text-xs font-bold text-white block">Current Availability Status</span>
-                <span className="text-[11px] text-slate-400 font-light block leading-normal">Available for freelance work, creative visual codings, and full-time opportunities.</span>
+                <span className="text-xs font-bold text-white block">当前合作状态</span>
+                <span className="text-[11px] text-slate-400 font-light block leading-normal">欢迎各类自由职业项目、视觉编程设计、创意技术开发以及全职合作。</span>
               </div>
             </div>
-
+ 
           </div>
         </div>
-
+ 
         {/* Right Column: Direct Message Box Form (Image 6 card) */}
         <div className="lg:col-span-7">
           <div className="rounded-3xl border border-slate-800/80 bg-slate-950/40 p-6 sm:p-8 shadow-xl">
             <h3 className="text-lg font-bold text-white tracking-wide border-b border-slate-900 pb-4 mb-6">
-              Send Me a Message
+              在线留言 / Send a Message
             </h3>
-
+ 
             {/* Contact Form Element */}
             <form onSubmit={handleSubmit} className="space-y-5 text-sm">
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="form-input-name" className="text-xs text-slate-400 font-medium">Your Name</label>
+                  <label htmlFor="form-input-name" className="text-xs text-slate-400 font-medium">您的姓名</label>
                   <input 
                     id="form-input-name"
                     type="text" 
@@ -176,13 +176,13 @@ export default function ContactMe() {
                     required
                     value={formData.name}
                     onChange={handleInputChange}
-                    placeholder="Enter your name"
+                    placeholder="请输入您的姓名"
                     className="w-full bg-slate-950/80 border border-slate-800 hover:border-slate-700 focus:border-purple-500 p-3 rounded-xl outline-none text-white font-sans transition-all placeholder-slate-700"
                   />
                 </div>
-
+ 
                 <div className="space-y-1.5">
-                  <label htmlFor="form-input-email" className="text-xs text-slate-400 font-medium">Your Email</label>
+                  <label htmlFor="form-input-email" className="text-xs text-slate-400 font-medium">您的邮箱</label>
                   <input 
                     id="form-input-email"
                     type="email" 
@@ -190,27 +190,27 @@ export default function ContactMe() {
                     required
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="Enter your email"
+                    placeholder="请输入您的邮箱地址"
                     className="w-full bg-slate-950/80 border border-slate-800 hover:border-slate-700 focus:border-purple-500 p-3 rounded-xl outline-none text-white font-sans transition-all placeholder-slate-700"
                   />
                 </div>
               </div>
-
+ 
               <div className="space-y-1.5">
-                <label htmlFor="form-input-subject" className="text-xs text-slate-400 font-medium">Subject</label>
+                <label htmlFor="form-input-subject" className="text-xs text-slate-400 font-medium">留言主题</label>
                 <input 
                   id="form-input-subject"
                   type="text" 
                   name="subject"
                   value={formData.subject}
                   onChange={handleInputChange}
-                  placeholder="Enter message topic"
+                  placeholder="请输入留言主题（选填）"
                   className="w-full bg-slate-950/80 border border-slate-800 hover:border-slate-700 focus:border-purple-500 p-3 rounded-xl outline-none text-white font-sans transition-all placeholder-slate-700"
                 />
               </div>
-
+ 
               <div className="space-y-1.5">
-                <label htmlFor="form-input-message" className="text-xs text-slate-400 font-medium">Your Message</label>
+                <label htmlFor="form-input-message" className="text-xs text-slate-400 font-medium">留言内容</label>
                 <textarea 
                   id="form-input-message"
                   name="message"
@@ -218,11 +218,11 @@ export default function ContactMe() {
                   rows={5}
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder="Tell me about your thoughts or project parameters..."
+                  placeholder="请写下您的合作需求、想说的话或技术切磋的想法..."
                   className="w-full bg-slate-950/80 border border-slate-800 hover:border-slate-700 focus:border-purple-500 p-3 rounded-xl outline-none text-white font-sans transition-all placeholder-slate-700 resize-none leading-relaxed"
                 />
               </div>
-
+ 
               {/* Submit triggers */}
               <div className="pt-2">
                 <button 
@@ -233,19 +233,19 @@ export default function ContactMe() {
                   {isSubmitting ? (
                     <>
                       <div className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-                      <span>Transmitting message...</span>
+                      <span>正在发送中...</span>
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>提交留言</span>
                       <Send className="w-4 h-4" />
                     </>
                   )}
                 </button>
               </div>
-
+ 
             </form>
-
+ 
             {/* Success message popup inside element */}
             <AnimatePresence>
               {submitSuccess && (
@@ -257,16 +257,16 @@ export default function ContactMe() {
                 >
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   <div>
-                    <strong className="font-semibold block">Message Sent Successfully!</strong>
-                    <span className="text-[11px] text-emerald-400/80 font-light block mt-0.5">感谢您的来信！消息已安全存入本地收件箱。梅子呀会尽快给您回复并在后台同步！</span>
+                    <strong className="font-semibold block">留言发送成功！</strong>
+                    <span className="text-[11px] text-emerald-400/80 font-light block mt-0.5">感谢您的来信！消息已安全存入本地收件箱。穆有用会尽快给您回复并在后台同步！</span>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
-
+ 
           </div>
         </div>
-
+ 
       </div>
 
     </div>

@@ -6,6 +6,9 @@ export interface Quest {
   status: 'completed' | 'in-progress' | 'locked';
   difficulty: 'S' | 'A' | 'B' | 'C';
   percentage?: number;
+  date?: string;
+  icon?: string;
+  type?: 'main' | 'side';
 }
 
 export interface DayLifeItem {
@@ -20,7 +23,8 @@ export interface DayLifeItem {
 export interface SkillItem {
   name: string;
   level: number;
-  category: 'Frontend' | 'Backend' | 'Design/Tools' | 'Soft Skills';
+  category: string;
+  displayLevel?: string;
   description?: string;
 }
 
@@ -34,6 +38,9 @@ export interface VideoItem {
   views: string;
   publishDate: string;
   coverUrl?: string;
+  coverText?: string; // Cover title overlaid on the video cover image
+  coverSubtext?: string;
+  coverStyleType?: 'yellow-box' | 'chat-bubble' | 'file-transfer' | 'none';
   embedUrl?: string; // Links if any, otherwise mock beautiful interface
   modalId?: string;  // Authentic Douyin video ID for direct click links
   tags: string[];

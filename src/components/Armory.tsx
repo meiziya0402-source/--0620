@@ -9,7 +9,7 @@ import { ArmoryItem } from '../types';
 
 export default function Armory() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | 'Development' | 'Design' | 'Productivity' | 'Learning' | 'Inspiration'>('All');
+  const [selectedCategory, setSelectedCategory] = useState<'All' | 'Development' | 'Learning' | 'Inspiration'>('All');
   
   // Local saves dictionary to track bookmark interaction
   const [saves, setSaves] = useState<Record<string, { count: number; active: boolean }>>(() => {
@@ -34,7 +34,14 @@ export default function Armory() {
     });
   };
 
-  const categories = ['All', 'Development', 'Design', 'Productivity', 'Learning', 'Inspiration'] as const;
+  const categories = ['All', 'Development', 'Learning', 'Inspiration'] as const;
+
+  const categoryNames: Record<string, string> = {
+    All: '🎨 全部',
+    Development: '⚙️ AI技术',
+    Learning: '📖 必读/教程',
+    Inspiration: '💡 思想/洞察'
+  };
 
   // Search filter + tab selection logic
   const filteredItems = ARMORY.filter(item => {
@@ -50,14 +57,14 @@ export default function Armory() {
       {/* Badge + Header */}
       <div className="flex flex-col items-center justify-center text-center space-y-3 mb-10">
         <div className="px-3.5 py-1 rounded-full bg-indigo-950/40 border border-indigo-500/30 text-indigo-200 text-xs font-semibold uppercase tracking-widest">
-          Curated Developer Armory
+          AI 时代必读与思想沉淀
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white relative">
-          The Armory <span className="text-pink-500">弹药库</span>
+          The Armory <span className="text-pink-500">思想弹药库</span>
           <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" />
         </h2>
         <p className="text-sm text-slate-400 font-light max-w-md pt-2">
-          精选的高效率开发、交互灵感设计、命令行工具以及各种能大幅解放创造力的一流资源。
+          精选来自全球顶尖 AI 领袖与技术先驱的深度洞察、范式思考与硬核教程，武装你的 AI 时代认知底盘。
         </p>
       </div>
 
@@ -83,7 +90,7 @@ export default function Armory() {
                     transition={{ type: "spring", stiffness: 350, damping: 25 }}
                   />
                 )}
-                <span>{cat === 'All' ? '🎨 全部' : cat}</span>
+                <span>{categoryNames[cat]}</span>
               </button>
             );
           })}
@@ -96,7 +103,7 @@ export default function Armory() {
             type="text" 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search resources..."
+            placeholder="搜索文章与深度洞察..."
             className="w-full bg-slate-950/60 hover:bg-slate-950/95 border border-slate-800/80 hover:border-slate-700/80 focus:border-purple-500 focus:outline-none rounded-xl py-2.5 pl-10 pr-4 text-white text-xs sm:text-sm font-mono placeholder-slate-600 transition-all shadow-inner"
           />
         </div>
@@ -110,6 +117,11 @@ export default function Armory() {
         <AnimatePresence mode="popLayout">
           {filteredItems.map((item) => {
             const saveState = saves[item.id] || { count: item.saveCount, active: false };
+            const badgeLabel = {
+              Development: '⚙️ 技术范式',
+              Learning: '📖 经典必读',
+              Inspiration: '💡 深度洞察'
+            }[item.category] || item.category;
 
             return (
               <motion.div
@@ -124,8 +136,8 @@ export default function Armory() {
                 <div className="space-y-4">
                   {/* Card head: category label + recommendation tag badge */}
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] bg-slate-900 border border-slate-800 rounded-md px-2 py-0.5 text-purple-400 font-mono uppercase tracking-wider">
-                      {item.category}
+                    <span className="text-[10px] bg-slate-900 border border-slate-800 rounded-md px-2.5 py-1 text-purple-400 font-mono uppercase tracking-wider">
+                      {badgeLabel}
                     </span>
                     {item.badge && (
                       <span className="text-[10px] bg-pink-950/50 border border-pink-500/30 text-pink-300 px-2.5 py-0.5 rounded-full font-bold">
@@ -136,10 +148,10 @@ export default function Armory() {
 
                   {/* Document Title & Description */}
                   <div className="space-y-2">
-                    <h4 className="font-extrabold text-base text-white group-hover:text-purple-300 transition-colors line-clamp-1">
+                    <h4 className="font-extrabold text-[15px] sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">
                       {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed line-clamp-4">
                       {item.description}
                     </p>
                   </div>
@@ -159,7 +171,7 @@ export default function Armory() {
                       }`}
                     >
                       <Heart className={`w-3.5 h-3.5 ${saveState.active ? 'fill-pink-500 text-pink-500' : 'text-slate-400'}`} />
-                      <span>{saveState.count} 保存</span>
+                      <span>{saveState.count} 收藏</span>
                     </button>
 
                     {/* Source link trigger */}
@@ -169,7 +181,7 @@ export default function Armory() {
                       referrerPolicy="no-referrer"
                       className="inline-flex items-center gap-1 hover:text-pink-400 text-slate-400 font-mono tracking-wider text-[11px] transition-colors"
                     >
-                      <span>打开网站</span>
+                      <span>阅读原文</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
 
@@ -185,9 +197,9 @@ export default function Armory() {
         {filteredItems.length === 0 && (
           <div className="col-span-full py-16 text-center space-y-3">
             <HelpCircle className="w-12 h-12 text-slate-600 mx-auto animate-pulse" />
-            <h4 className="text-sm font-bold text-slate-400 font-mono">弹药库搜寻未果...</h4>
+            <h4 className="text-sm font-bold text-slate-400 font-mono">弹药库未检索到相关文章...</h4>
             <p className="text-xs text-slate-500 font-light max-w-xs mx-auto">
-              尝试使用其他关键词，或在分类标签下重新查询相关的开发、设计或效率资源条目。
+              尝试使用其他关键词，或在分类标签下重新查询相关的 AI 技术、必读教程或深度洞察。
             </p>
           </div>
         )}
